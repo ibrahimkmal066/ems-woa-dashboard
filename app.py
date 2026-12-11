@@ -46,10 +46,8 @@ st.markdown(
     """
 <style>
 .stApp { background-color: #F2F5FA; }
-[data-testid="stSidebar"] { background-color: #142B45; }
-[data-testid="stSidebar"] * { color: white !important; }
-[data-testid="stSidebar"] [data-baseweb="select"] *,
-[data-testid="stSidebar"] [data-baseweb="select"] input { color: #142B45 !important; }
+[data-testid="stSidebar"] { background-color: #FFFFFF; border-right: 1px solid #DCE4EF; }
+[data-testid="stSidebar"] * { color: #142B45 !important; }
 h1, h2, h3 { color: #17365D; }
 [data-testid="stMetric"] {
     background: white; padding: 15px; border-radius: 10px;
