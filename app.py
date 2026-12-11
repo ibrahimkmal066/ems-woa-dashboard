@@ -48,6 +48,8 @@ st.markdown(
 .stApp { background-color: #F2F5FA; }
 [data-testid="stSidebar"] { background-color: #142B45; }
 [data-testid="stSidebar"] * { color: white !important; }
+[data-testid="stSidebar"] [data-baseweb="select"] *,
+[data-testid="stSidebar"] [data-baseweb="select"] input { color: #142B45 !important; }
 h1, h2, h3 { color: #17365D; }
 [data-testid="stMetric"] {
     background: white; padding: 15px; border-radius: 10px;
@@ -184,7 +186,7 @@ c8.metric(
 )
 
 delta = live["cost"] - float(s["best"])
-delta_txt = "same as the optimum" if abs(delta) < 1e-6 else f"{delta:+.2f} INR/day vs the optimum"
+delta_txt = "same as the optimum" if abs(delta) < 0.01 else f"{delta:+.2f} INR/day vs the optimum"
 st.caption(
     f"Live model at the slider value EPT = {ept:.2f} INR/kWh: "
     f"ECC = {live['cost']:.2f} INR/day ({delta_txt}), "
