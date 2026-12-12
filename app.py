@@ -13,6 +13,8 @@ import matplotlib.pyplot as plt
 import streamlit as st
 from pathlib import Path
 
+import importlib
+
 import model as M
 
 # ================= PAGE CONFIG =================
@@ -23,6 +25,16 @@ st.set_page_config(
 )
 
 BASE = Path(__file__).resolve().parent
+
+# model.py reads data.json once, at import time, and Python keeps the module in
+# memory for the life of the process. Without this, a data.json update would be
+# served from the copy loaded when the app first started. Reload the model (and
+# drop the cached curves) whenever data.json changes on disk.
+_DATA_MTIME = (BASE / "data.json").stat().st_mtime
+if getattr(M, "DATA_MTIME", None) != _DATA_MTIME:
+    M = importlib.reload(M)
+    M.DATA_MTIME = _DATA_MTIME
+    st.cache_data.clear()
 
 
 # ================= FILE LOADING =================
